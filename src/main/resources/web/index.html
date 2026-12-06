@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1320">
+  <title>Release Signal</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Release Signal</span>
+      <a href="/version">Release JSON</a>
+    </div>
+  </header>
+  <main class="container">
+    <div class="intro">
+      <div>
+        <h1>Release status</h1>
+        <p>Identify the running artifact and verify its health after a deployment.</p>
+      </div>
+      <button id="refresh" type="button">Refresh checks</button>
+    </div>
+
+    <section class="status-panel" id="status-panel" aria-labelledby="status-title" data-state="checking">
+      <div class="signal" aria-hidden="true"><span></span></div>
+      <div role="status">
+        <h2 id="status-title">Checking release…</h2>
+        <p id="status-message">Requesting the application health endpoint.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="release-title">
+      <h2 id="release-title">Running artifact</h2>
+      <dl class="metadata">
+        <div><dt>Version</dt><dd id="version">—</dd></div>
+        <div><dt>Source commit</dt><dd id="commit">—</dd></div>
+        <div><dt>Build</dt><dd id="build">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="checks-title">
+      <h2 id="checks-title">HTTP checks</h2>
+      <dl class="endpoints">
+        <div><dt><a href="/health">/health</a></dt><dd id="health-code">Checking…</dd></div>
+        <div><dt><a href="/version">/version</a></dt><dd id="version-code">Checking…</dd></div>
+      </dl>
+      <p class="checked" id="checked"></p>
+    </section>
+    <noscript><p class="checked">Open the health and version endpoints above to see their responses.</p></noscript>
+  </main>
+</body>
+</html>
