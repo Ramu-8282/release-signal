@@ -84,4 +84,3 @@ flowchart LR
 - **Commit shows local.** Pass `-Drelease.commit` before packaging and restart from the rebuilt JAR.
 - **Java compiler missing.** Install the Java 21 JDK and check the Java version reported by `mvn -version`.
 
-Documentation structure reference · [Israr Ahemad Khan’s deployment walkthrough](https://github.com/israrakhan/End-to-End-DevOps-Deployment-Pipeline)
